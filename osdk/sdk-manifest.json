@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yui-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYui",
+  "ontologySha256": "fd40ca81ae28ee77f968317686d278bce9c101607a5f9cd57286f306584e007c",
+  "ontologyMetadataSha256": "3ed807a93643bc98ebc676e4379352b4fa1efc09be8294ef63f966deaf96ce62",
+  "sdkTreeSha256": "fe153c242e7c554c7bed1ede324b381b1b000794b88494a92829af67a81c256e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e46473d01d99e3dab86f284d43f96d4a71f5e169f8aae9284d4f0c6082fde8a9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c2866ca86b0c69765b476dee329ed89e617572a9e96046e84dc763fb8a76fefd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "28f24e123094ffea280334756416edb066ad284ecdc46410317ca5cec8be949f"
+    },
+    {
+      "path": "sdk/ontology/actions/activateEmpowermentLoop.ts",
+      "sha256": "f8d9e9cbb904165fa11b459ba8484a2a40002d0bfccf79499f13ed16118bbcf5"
+    },
+    {
+      "path": "sdk/ontology/actions/appendReputationEntry.ts",
+      "sha256": "eeec4daf65797967577f48b08b6d81a6f9b85485ad589a629b58f8d269cd1c26"
+    },
+    {
+      "path": "sdk/ontology/actions/recordStageTransition.ts",
+      "sha256": "17b1c4f38a9ca9cbf5756984b99c82ab4b2cb87244c4ae92bdb932db0390c1af"
+    },
+    {
+      "path": "sdk/ontology/actions/updateFunnelMetric.ts",
+      "sha256": "d7d85bcac2c339e135ba90941b80d5c4f88bd0492d8b5b1239b08ce21e644219"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyContributor.ts",
+      "sha256": "9589195cb705666f86723b6f234bb9d54ba2bbf6844b8447a82feb0730f8d183"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b60bcba6d5bc34785dcef55a06ce16a69f8e326e4d4761a4490007ab4fe671db"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "971b527acbbeb9e647aed4554b471267672ec776501cdc0098594fdbe56aadee"
+    },
+    {
+      "path": "sdk/ontology/objects/Contributor.ts",
+      "sha256": "adb9a0fc2ab1887bd871d4ff536cf4772c1a6bc4088b4aed71ec6fb959e7e87c"
+    },
+    {
+      "path": "sdk/ontology/objects/EmpowermentLoop.ts",
+      "sha256": "f89959b4c406b30ecedd2d2b1dccf5c540ce2a57423168b053988617eda2e794"
+    },
+    {
+      "path": "sdk/ontology/objects/FunnelMetric.ts",
+      "sha256": "bb4419871594b8d40941c3cad7bd9a3c25ed2df878511686686112f77e0240e6"
+    },
+    {
+      "path": "sdk/ontology/objects/FunnelStage.ts",
+      "sha256": "915e25ec64e9db418412d57c5c13e0253fd4c60a731a122dd05b1ab7e4b578cc"
+    },
+    {
+      "path": "sdk/ontology/objects/ReputationLedger.ts",
+      "sha256": "7b792e3ecda813dc1478ab49ca8f8d41d52c1d058824fc31acac053485f7cd5f"
+    },
+    {
+      "path": "sdk/ontology/objects/StageTransition.ts",
+      "sha256": "2374ef96c47d767c47558866ff35bc838df0d9b22912ee0f90b0fd7caf88913d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
