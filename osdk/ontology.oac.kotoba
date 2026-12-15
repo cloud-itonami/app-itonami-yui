@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-yui
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.yuiparticipationfunnel.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-yui")
+  (:iri-base "https://itonami.cloud/ns/yui-participation-funnel#")
+
+  (class :yui-participation-funnel/FunnelStage
+    (:extends [:kotoba/Resource])
+    (:implements [:yui-participation-funnel/DomainGovernedArtifact])
+    (:primary-key :yui-participation-funnel/stageId)
+    (:required [:yui-participation-funnel/stageId :yui-participation-funnel/domainName :yui-participation-funnel/stageOrder :yui-participation-funnel/isActive :yui-participation-funnel/lastUpdated :yui-participation-funnel/transitionId :yui-participation-funnel/loopId])
+    (:invariant "Every FunnelStage must have a unique stageOrder between 1 and 5, and no two stages may share the same domainName.")
+    (:meaning "Guards the integrity of the five-stage funnel sequence"))
+
+  (class :yui-participation-funnel/Contributor
+    (:extends [:kotoba/Resource])
+    (:implements [:yui-participation-funnel/DomainGovernedArtifact])
+    (:primary-key :yui-participation-funnel/contributorId)
+    (:required [:yui-participation-funnel/contributorId :yui-participation-funnel/displayName :yui-participation-funnel/reputationScore :yui-participation-funnel/joinedAt :yui-participation-funnel/isVerified])
+    (:invariant "ReputationLedger entries are append-only; no entry may be deleted or modified after recording, and recordedAt must be monotonically non-decr")
+    (:meaning "Ensures the append-only ledger preserves audit trail"))
+
+  (class :yui-participation-funnel/StageTransition
+    (:extends [:kotoba/Resource])
+    (:implements [:yui-participation-funnel/DomainGovernedArtifact])
+    (:primary-key :yui-participation-funnel/transitionId)
+    (:required [:yui-participation-funnel/transitionId :yui-participation-funnel/fromStageId :yui-participation-funnel/toStageId :yui-participation-funnel/occurredAt :yui-participation-funnel/isSuccessful :yui-participation-funnel/contributorId])
+    (:invariant "A StageTransition's fromStageId must have a lower stageOrder than its toStageId, ensuring contributors only move forward through the funnel.")
+    (:meaning "Validates that stage transitions follow the funnel order"))
+
+  (class :yui-participation-funnel/ReputationLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:yui-participation-funnel/DomainGovernedArtifact])
+    (:primary-key :yui-participation-funnel/ledgerEntryId)
+    (:required [:yui-participation-funnel/ledgerEntryId :yui-participation-funnel/contributorId :yui-participation-funnel/scoreDelta :yui-participation-funnel/reasonCode :yui-participation-funnel/recordedAt])
+    (:invariant "An active EmpowermentLoop must reference at least two distinct FunnelStages, and all referenced stages must be isActive.")
+    (:meaning "Maintains coherence of system-dynamics feedback loops"))
+
+  (class :yui-participation-funnel/FunnelMetric
+    (:extends [:kotoba/Resource])
+    (:implements [:yui-participation-funnel/DomainGovernedArtifact])
+    (:primary-key :yui-participation-funnel/metricId)
+    (:required [:yui-participation-funnel/metricId :yui-participation-funnel/stageId :yui-participation-funnel/metricName :yui-participation-funnel/metricValue :yui-participation-funnel/measuredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A measured metric for a funnel stage used to assess whether stage-to-stage moves worked."))
+
+  (class :yui-participation-funnel/EmpowermentLoop
+    (:extends [:kotoba/Resource])
+    (:implements [:yui-participation-funnel/DomainGovernedArtifact])
+    (:primary-key :yui-participation-funnel/loopId)
+    (:required [:yui-participation-funnel/loopId :yui-participation-funnel/loopType :yui-participation-funnel/description :yui-participation-funnel/isActive :yui-participation-funnel/lastModeledAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A system-dynamics feedback loop (R loop) connecting contributor reputation back to organic reach."))
+
+  (relation :yui-participation-funnel/stageTransition
+    (:from :yui-participation-funnel/Contributor)
+    (:to :yui-participation-funnel/StageTransition)
+    (:foreign-key :yui-participation-funnel/contributorId))
+
+  (relation :yui-participation-funnel/transitionOriginStage
+    (:from :yui-participation-funnel/StageTransition)
+    (:to :yui-participation-funnel/FunnelStage)
+    (:foreign-key :yui-participation-funnel/transitionId))
+
+  (relation :yui-participation-funnel/reputationEntry
+    (:from :yui-participation-funnel/Contributor)
+    (:to :yui-participation-funnel/ReputationLedger)
+    (:foreign-key :yui-participation-funnel/contributorId))
+
+  (relation :yui-participation-funnel/stageMetric
+    (:from :yui-participation-funnel/FunnelStage)
+    (:to :yui-participation-funnel/FunnelMetric)
+    (:foreign-key :yui-participation-funnel/stageId))
+
+  (relation :yui-participation-funnel/loopInvolvesStage
+    (:from :yui-participation-funnel/EmpowermentLoop)
+    (:to :yui-participation-funnel/FunnelStage)
+    (:foreign-key :yui-participation-funnel/loopId))
+
+  (action :yui-participation-funnel/record-stage-transition
+    (:target :yui-participation-funnel/StageTransition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an observed movement of a contributor between funnel stages."))
+
+  (action :yui-participation-funnel/append-reputation-entry
+    (:target :yui-participation-funnel/ReputationLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new reputation change entry to the contributor's ledger."))
+
+  (action :yui-participation-funnel/update-funnel-metric
+    (:target :yui-participation-funnel/FunnelMetric)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new measurement value for a funnel stage metric."))
+
+  (action :yui-participation-funnel/verify-contributor
+    (:target :yui-participation-funnel/Contributor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a contributor as identity-verified."))
+
+  (action :yui-participation-funnel/activate-empowerment-loop
+    (:target :yui-participation-funnel/EmpowermentLoop)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable a system-dynamics feedback loop in the active model."))
+
+)
