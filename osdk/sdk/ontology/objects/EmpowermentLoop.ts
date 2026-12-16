@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FunnelStage } from './FunnelStage.js';
+import type { ReputationLedger } from './ReputationLedger.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace EmpowermentLoop {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModeledAt'
-    | 'loopId'
-    | 'loopType'
+    | 'isClosed'
+    | 'loopIteration'
+    | 'ontologyVerificationState'
+    | 'reachOutput'
+    | 'repositoryAnchorId'
+    | 'reputationInput'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly involvedStages: FunnelStage.ObjectSet;
+    readonly loop: $SingleLinkAccessor<ReputationLedger>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +53,15 @@ export namespace EmpowermentLoop {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +77,45 @@ export namespace EmpowermentLoop {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsClosed'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModeledAt'
+     *   display name: 'LoopIteration'
      */
-    readonly lastModeledAt: $PropType['timestamp'] | undefined;
+    readonly loopIteration: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loopId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopType'
+     *   display name: 'ReachOutput'
      */
-    readonly loopType: $PropType['string'] | undefined;
+    readonly reachOutput: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReputationInput'
+     */
+    readonly reputationInput: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface EmpowermentLoop extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EmpowermentLoop';
-  primaryKeyApiName: 'loopId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EmpowermentLoop.ObjectSet;
     props: EmpowermentLoop.Props;
     linksType: EmpowermentLoop.Links;
     strictProps: EmpowermentLoop.StrictProps;
-    requiredProps: 'loopId';
+    requiredProps: 'entityId';
     apiName: 'EmpowermentLoop';
-    description: 'A system-dynamics feedback loop (R loop) connecting contributor reputation back to organic reach.';
+    description: 'A record of the R-loop system dynamics cycle where reputation feeds back into organic reach and further contributor engagement.';
     displayName: 'Empowerment Loop';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface EmpowermentLoop extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      involvedStages: $ObjectMetadata.Link<FunnelStage, true>;
+      loop: $ObjectMetadata.Link<ReputationLedger, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'loopId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +194,15 @@ export interface EmpowermentLoop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +218,45 @@ export interface EmpowermentLoop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsClosed'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModeledAt'
+       *   display name: 'LoopIteration'
        */
-      lastModeledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      loopIteration: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopId'
+       *   display name: 'OntologyVerificationState'
        */
-      loopId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopType'
+       *   display name: 'ReachOutput'
        */
-      loopType: $PropertyDef<'string', 'nullable', 'single'>;
+      reachOutput: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReputationInput'
+       */
+      reputationInput: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface EmpowermentLoop extends $ObjectTypeDefinition {
     };
     rid: 'ri.EmpowermentLoop';
     status: 'ACTIVE';
-    titleProperty: 'loopId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const EmpowermentLoop = {
   type: 'object',
   apiName: 'EmpowermentLoop',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'loopId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EmpowermentLoop',

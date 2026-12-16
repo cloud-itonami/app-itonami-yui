@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { StageTransition } from './StageTransition.js';
 import type { ReputationLedger } from './ReputationLedger.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +20,26 @@ import type {
 
 export namespace Contributor {
   export type PropertyKeys =
-    | 'contributorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
     | 'joinedAt'
+    | 'ontologyVerificationState'
+    | 'originDomain'
+    | 'repositoryAnchorId'
     | 'reputationScore'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verified';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly ledgerEntries: ReputationLedger.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly transitions: StageTransition.ObjectSet;
   }
 
@@ -39,9 +47,9 @@ export namespace Contributor {
     /**
      *   property status: active
      *
-     *   display name: 'ContributorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contributorId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +71,12 @@ export namespace Contributor {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,15 +89,27 @@ export namespace Contributor {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
-     */
-    readonly isVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'JoinedAt'
      */
     readonly joinedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginDomain'
+     */
+    readonly originDomain: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +128,12 @@ export namespace Contributor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verified'
+     */
+    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,16 +155,16 @@ export interface Contributor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Contributor';
-  primaryKeyApiName: 'contributorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Contributor.ObjectSet;
     props: Contributor.Props;
     linksType: Contributor.Links;
     strictProps: Contributor.StrictProps;
-    requiredProps: 'contributorId';
+    requiredProps: 'entityId';
     apiName: 'Contributor';
-    description: 'A person or entity participating in the itonami fleet, tracked across funnel stages.';
+    description: 'A person participating in the itonami fleet funnel, tracked from first door entry through reputation accumulation.';
     displayName: 'Contributor';
     icon: {
       type: 'blueprint';
@@ -141,25 +173,27 @@ export interface Contributor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       ledgerEntries: $ObjectMetadata.Link<ReputationLedger, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       transitions: $ObjectMetadata.Link<StageTransition, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'contributorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContributorId'
+       *   display name: 'CanonicalTargetId'
        */
-      contributorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,6 +215,12 @@ export interface Contributor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,15 +233,27 @@ export interface Contributor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
-       */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'JoinedAt'
        */
       joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginDomain'
+       */
+      originDomain: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,10 +272,16 @@ export interface Contributor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verified'
+       */
+      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.Contributor';
     status: 'ACTIVE';
-    titleProperty: 'contributorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +291,7 @@ export const Contributor = {
   type: 'object',
   apiName: 'Contributor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'contributorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Contributor',

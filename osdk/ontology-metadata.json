@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-empowerment-loop": {
       "apiName": "activate-empowerment-loop",
-      "description": "Enable a system-dynamics feedback loop in the active model.",
+      "description": "Initiates a new R-loop iteration, binding reputation input to organic reach output for the feedback cycle.",
       "displayName": "Activate Empowerment Loop",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,21 +29,21 @@
           "required": true,
           "typeClasses": []
         },
-        "description": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Description",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,40 +109,67 @@
             }
           }
         },
-        "isActive": {
+        "isClosed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsClosed",
+          "required": false,
+          "typeClasses": []
+        },
+        "loopIteration": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "LoopIteration",
           "required": true,
           "typeClasses": []
         },
-        "lastModeledAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reachOutput": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReachOutput",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reputationInput": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReputationInput",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModeledAt",
+          "displayName": "StartedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "loopId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LoopId",
-          "required": true,
-          "typeClasses": []
-        },
-        "loopType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LoopType",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "append-reputation-entry": {
       "apiName": "append-reputation-entry",
-      "description": "Append a new reputation change entry to the contributor's ledger.",
+      "description": "Adds an immutable append-only entry to the contributor's reputation ledger with a delta and reason.",
       "displayName": "Append Reputation Entry",
       "operations": [
         {
@@ -169,13 +205,13 @@
         }
       ],
       "parameters": {
-        "contributorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContributorId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -187,12 +223,30 @@
           "required": true,
           "typeClasses": []
         },
+        "delta": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Delta",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -258,21 +312,30 @@
             }
           }
         },
-        "ledgerEntryId": {
+        "isImmutable": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LedgerEntryId",
-          "required": true,
+          "displayName": "IsImmutable",
+          "required": false,
           "typeClasses": []
         },
-        "reasonCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReasonCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Reason",
           "required": true,
           "typeClasses": []
         },
@@ -282,16 +345,16 @@
           },
           "description": "",
           "displayName": "RecordedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "scoreDelta": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ScoreDelta",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +381,7 @@
     },
     "record-stage-transition": {
       "apiName": "record-stage-transition",
-      "description": "Log an observed movement of a contributor between funnel stages.",
+      "description": "Appends a new stage transition record documenting a contributor's movement between funnel stages.",
       "displayName": "Record Stage Transition",
       "operations": [
         {
@@ -327,12 +390,12 @@
         }
       ],
       "parameters": {
-        "contributorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContributorId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -351,6 +414,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -381,339 +453,14 @@
             }
           }
         },
-        "fromStageId": {
+        "fromStage": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FromStageId",
+          "displayName": "FromStage",
           "required": true,
           "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isSuccessful": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuccessful",
-          "required": false,
-          "typeClasses": []
-        },
-        "occurredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OccurredAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "toStageId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ToStageId",
-          "required": true,
-          "typeClasses": []
-        },
-        "transitionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TransitionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-stage-transition",
-      "status": "ACTIVE"
-    },
-    "update-funnel-metric": {
-      "apiName": "update-funnel-metric",
-      "description": "Record a new measurement value for a funnel stage metric.",
-      "displayName": "Update Funnel Metric",
-      "operations": [
-        {
-          "objectTypeApiName": "FunnelMetric",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "measuredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MeasuredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "metricId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MetricId",
-          "required": true,
-          "typeClasses": []
-        },
-        "metricName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MetricName",
-          "required": true,
-          "typeClasses": []
-        },
-        "metricValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MetricValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "stageId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StageId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-funnel-metric",
-      "status": "ACTIVE"
-    },
-    "verify-contributor": {
-      "apiName": "verify-contributor",
-      "description": "Mark a contributor as identity-verified.",
-      "displayName": "Verify Contributor",
-      "operations": [
-        {
-          "objectTypeApiName": "Contributor",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "contributorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContributorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "governanceStatus": {
           "dataType": {
@@ -759,21 +506,39 @@
           "required": false,
           "typeClasses": []
         },
-        "joinedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "toStage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToStage",
+          "required": true,
+          "typeClasses": []
+        },
+        "transitionedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "JoinedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "reputationScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ReputationScore",
+          "displayName": "TransitionedAt",
           "required": true,
           "typeClasses": []
         },
@@ -796,123 +561,494 @@
           "typeClasses": []
         }
       },
+      "rid": "ri.action.record-stage-transition",
+      "status": "ACTIVE"
+    },
+    "update-funnel-metric": {
+      "apiName": "update-funnel-metric",
+      "description": "Records or updates a funnel metric measurement for a given stage, capturing conversion or drop-off data.",
+      "displayName": "Update Funnel Metric",
+      "operations": [
+        {
+          "objectTypeApiName": "FunnelMetric",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isHealthy": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsHealthy",
+          "required": false,
+          "typeClasses": []
+        },
+        "measuredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "MeasuredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "metricName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MetricName",
+          "required": true,
+          "typeClasses": []
+        },
+        "metricValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MetricValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-funnel-metric",
+      "status": "ACTIVE"
+    },
+    "verify-contributor": {
+      "apiName": "verify-contributor",
+      "description": "Marks a contributor as identity-verified after passing the verification gate, enabling them to progress through funnel stages.",
+      "displayName": "Verify Contributor",
+      "operations": [
+        {
+          "objectTypeApiName": "Contributor",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "joinedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "JoinedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originDomain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginDomain",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reputationScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReputationScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Verified",
+          "required": false,
+          "typeClasses": []
+        }
+      },
       "rid": "ri.action.verify-contributor",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yui under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Contributor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -924,7 +1060,7 @@
           "apiName": "transitions",
           "cardinality": "MANY",
           "displayName": "transitions",
-          "linkTypeRid": "ri.Contributor.stage-transition.StageTransition",
+          "linkTypeRid": "ri.Contributor.contributor-transition.StageTransition",
           "objectTypeApiName": "StageTransition",
           "status": "ACTIVE"
         },
@@ -932,8 +1068,26 @@
           "apiName": "ledgerEntries",
           "cardinality": "MANY",
           "displayName": "ledgerEntries",
-          "linkTypeRid": "ri.Contributor.reputation-entry.ReputationLedger",
+          "linkTypeRid": "ri.Contributor.contributor-reputation-entry.ReputationLedger",
           "objectTypeApiName": "ReputationLedger",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yui-participation-funnel-to-repository-anchor.Contributor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yui-participation-funnel-to-canonical-parent.Contributor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -941,7 +1095,7 @@
         "aliases": [],
         "apiName": "Contributor",
         "datasources": [],
-        "description": "A person or entity participating in the itonami fleet, tracked across funnel stages.",
+        "description": "A person participating in the itonami fleet funnel, tracked from first door entry through reputation accumulation.",
         "displayName": "Contributor",
         "icon": {
           "color": "#2D72D2",
@@ -949,14 +1103,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "contributorId",
+        "primaryKey": "entityId",
         "properties": {
-          "contributorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContributorId",
-            "rid": "ri.Contributor.contributorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Contributor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -999,6 +1153,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Contributor.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1023,24 +1189,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.Contributor.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "joinedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "JoinedAt",
             "rid": "ri.Contributor.joinedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Contributor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originDomain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginDomain",
+            "rid": "ri.Contributor.originDomain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Contributor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1082,18 +1272,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.Contributor.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Contributor",
         "status": "ACTIVE",
-        "titleProperty": "contributorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EmpowermentLoop": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1102,11 +1304,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "involvedStages",
-          "cardinality": "MANY",
-          "displayName": "involvedStages",
-          "linkTypeRid": "ri.EmpowermentLoop.loop-involves-stage.FunnelStage",
-          "objectTypeApiName": "FunnelStage",
+          "apiName": "loop",
+          "cardinality": "ONE",
+          "displayName": "loop",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReputationLedger.reputation-loop-input.EmpowermentLoop",
+          "objectTypeApiName": "ReputationLedger",
           "status": "ACTIVE"
         }
       ],
@@ -1114,7 +1317,7 @@
         "aliases": [],
         "apiName": "EmpowermentLoop",
         "datasources": [],
-        "description": "A system-dynamics feedback loop (R loop) connecting contributor reputation back to organic reach.",
+        "description": "A record of the R-loop system dynamics cycle where reputation feeds back into organic reach and further contributor engagement.",
         "displayName": "Empowerment Loop",
         "icon": {
           "color": "#2D72D2",
@@ -1122,8 +1325,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "loopId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmpowermentLoop.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1136,24 +1351,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "description": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Description",
-            "rid": "ri.EmpowermentLoop.description",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EmpowermentLoop.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EmpowermentLoop.entityId",
             "status": {
               "type": "active"
             },
@@ -1184,48 +1399,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isClosed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.EmpowermentLoop.isActive",
+            "displayName": "IsClosed",
+            "rid": "ri.EmpowermentLoop.isClosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModeledAt": {
+          "loopIteration": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LoopIteration",
+            "rid": "ri.EmpowermentLoop.loopIteration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmpowermentLoop.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reachOutput": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReachOutput",
+            "rid": "ri.EmpowermentLoop.reachOutput",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmpowermentLoop.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reputationInput": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReputationInput",
+            "rid": "ri.EmpowermentLoop.reputationInput",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModeledAt",
-            "rid": "ri.EmpowermentLoop.lastModeledAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "loopId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LoopId",
-            "rid": "ri.EmpowermentLoop.loopId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "loopType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LoopType",
-            "rid": "ri.EmpowermentLoop.loopType",
+            "displayName": "StartedAt",
+            "rid": "ri.EmpowermentLoop.startedAt",
             "status": {
               "type": "active"
             },
@@ -1259,14 +1510,14 @@
         },
         "rid": "ri.EmpowermentLoop",
         "status": "ACTIVE",
-        "titleProperty": "loopId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FunnelMetric": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1278,7 +1529,7 @@
           "apiName": "stage",
           "cardinality": "ONE",
           "displayName": "stage",
-          "foreignKeyPropertyApiName": "stageId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.FunnelStage.stage-metric.FunnelMetric",
           "objectTypeApiName": "FunnelStage",
           "status": "ACTIVE"
@@ -1288,7 +1539,7 @@
         "aliases": [],
         "apiName": "FunnelMetric",
         "datasources": [],
-        "description": "A measured metric for a funnel stage used to assess whether stage-to-stage moves worked.",
+        "description": "A measured metric for a funnel stage, used to evaluate whether contributor movement through the funnel is working.",
         "displayName": "Funnel Metric",
         "icon": {
           "color": "#2D72D2",
@@ -1296,8 +1547,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "metricId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FunnelMetric.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1316,6 +1579,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FunnelMetric.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FunnelMetric.entityId",
             "status": {
               "type": "active"
             },
@@ -1346,24 +1621,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "measuredAt": {
+          "isHealthy": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "MeasuredAt",
-            "rid": "ri.FunnelMetric.measuredAt",
+            "displayName": "IsHealthy",
+            "rid": "ri.FunnelMetric.isHealthy",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "metricId": {
+          "measuredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "MetricId",
-            "rid": "ri.FunnelMetric.metricId",
+            "displayName": "MeasuredAt",
+            "rid": "ri.FunnelMetric.measuredAt",
             "status": {
               "type": "active"
             },
@@ -1394,12 +1669,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stageId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StageId",
-            "rid": "ri.FunnelMetric.stageId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FunnelMetric.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FunnelMetric.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1433,14 +1720,14 @@
         },
         "rid": "ri.FunnelMetric",
         "status": "ACTIVE",
-        "titleProperty": "metricId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FunnelStage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1448,15 +1735,6 @@
         }
       },
       "linkTypes": [
-        {
-          "apiName": "originStage",
-          "cardinality": "ONE",
-          "displayName": "originStage",
-          "foreignKeyPropertyApiName": "transitionId",
-          "linkTypeRid": "ri.StageTransition.transition-origin-stage.FunnelStage",
-          "objectTypeApiName": "StageTransition",
-          "status": "ACTIVE"
-        },
         {
           "apiName": "metrics",
           "cardinality": "MANY",
@@ -1466,12 +1744,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "loop",
-          "cardinality": "ONE",
-          "displayName": "loop",
-          "foreignKeyPropertyApiName": "loopId",
-          "linkTypeRid": "ri.EmpowermentLoop.loop-involves-stage.FunnelStage",
-          "objectTypeApiName": "EmpowermentLoop",
+          "apiName": "transitions",
+          "cardinality": "MANY",
+          "displayName": "transitions",
+          "linkTypeRid": "ri.FunnelStage.stage-transition-record.StageTransition",
+          "objectTypeApiName": "StageTransition",
           "status": "ACTIVE"
         }
       ],
@@ -1479,7 +1756,7 @@
         "aliases": [],
         "apiName": "FunnelStage",
         "datasources": [],
-        "description": "A single domain in the five-door participation funnel (murakumo.cloud, kotobase.net, isekai.network, kotoba.cloud, itonami.cloud).",
+        "description": "A named stage within the five-domain participation funnel, representing a milestone in the contributor journey.",
         "displayName": "Funnel Stage",
         "icon": {
           "color": "#2D72D2",
@@ -1487,8 +1764,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "stageId",
+        "primaryKey": "entityId",
         "properties": {
+          "activationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.FunnelStage.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FunnelStage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1501,24 +1802,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DomainName",
-            "rid": "ri.FunnelStage.domainName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FunnelStage.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FunnelStage.entityId",
             "status": {
               "type": "active"
             },
@@ -1561,36 +1862,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.FunnelStage.lastUpdated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FunnelStage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loopId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LoopId",
-            "rid": "ri.FunnelStage.loopId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FunnelStage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stageId": {
+          "stageName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StageId",
-            "rid": "ri.FunnelStage.stageId",
+            "displayName": "StageName",
+            "rid": "ri.FunnelStage.stageName",
             "status": {
               "type": "active"
             },
@@ -1603,18 +1904,6 @@
             },
             "displayName": "StageOrder",
             "rid": "ri.FunnelStage.stageOrder",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transitionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TransitionId",
-            "rid": "ri.FunnelStage.transitionId",
             "status": {
               "type": "active"
             },
@@ -1648,14 +1937,14 @@
         },
         "rid": "ri.FunnelStage",
         "status": "ACTIVE",
-        "titleProperty": "stageId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ReputationLedger": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1667,9 +1956,17 @@
           "apiName": "contributor",
           "cardinality": "ONE",
           "displayName": "contributor",
-          "foreignKeyPropertyApiName": "contributorId",
-          "linkTypeRid": "ri.Contributor.reputation-entry.ReputationLedger",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Contributor.contributor-reputation-entry.ReputationLedger",
           "objectTypeApiName": "Contributor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "loopEntries",
+          "cardinality": "MANY",
+          "displayName": "loopEntries",
+          "linkTypeRid": "ri.ReputationLedger.reputation-loop-input.EmpowermentLoop",
+          "objectTypeApiName": "EmpowermentLoop",
           "status": "ACTIVE"
         }
       ],
@@ -1677,7 +1974,7 @@
         "aliases": [],
         "apiName": "ReputationLedger",
         "datasources": [],
-        "description": "Append-only observation ledger recording reputation changes for contributors.",
+        "description": "An append-only ledger entry recording reputation changes for a contributor.",
         "displayName": "Reputation Ledger",
         "icon": {
           "color": "#2D72D2",
@@ -1685,14 +1982,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ledgerEntryId",
+        "primaryKey": "entityId",
         "properties": {
-          "contributorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContributorId",
-            "rid": "ri.ReputationLedger.contributorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReputationLedger.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1711,12 +2008,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "delta": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Delta",
+            "rid": "ri.ReputationLedger.delta",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ReputationLedger.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ReputationLedger.entityId",
             "status": {
               "type": "active"
             },
@@ -1747,24 +2068,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerEntryId": {
+          "isImmutable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LedgerEntryId",
-            "rid": "ri.ReputationLedger.ledgerEntryId",
+            "displayName": "IsImmutable",
+            "rid": "ri.ReputationLedger.isImmutable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reasonCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReasonCode",
-            "rid": "ri.ReputationLedger.reasonCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReputationLedger.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Reason",
+            "rid": "ri.ReputationLedger.reason",
             "status": {
               "type": "active"
             },
@@ -1783,12 +2116,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scoreDelta": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ScoreDelta",
-            "rid": "ri.ReputationLedger.scoreDelta",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReputationLedger.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1822,14 +2155,14 @@
         },
         "rid": "ri.ReputationLedger",
         "status": "ACTIVE",
-        "titleProperty": "ledgerEntryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "StageTransition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1841,16 +2174,17 @@
           "apiName": "contributor",
           "cardinality": "ONE",
           "displayName": "contributor",
-          "foreignKeyPropertyApiName": "contributorId",
-          "linkTypeRid": "ri.Contributor.stage-transition.StageTransition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Contributor.contributor-transition.StageTransition",
           "objectTypeApiName": "Contributor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "outgoingTransitions",
-          "cardinality": "MANY",
-          "displayName": "outgoingTransitions",
-          "linkTypeRid": "ri.StageTransition.transition-origin-stage.FunnelStage",
+          "apiName": "stage",
+          "cardinality": "ONE",
+          "displayName": "stage",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FunnelStage.stage-transition-record.StageTransition",
           "objectTypeApiName": "FunnelStage",
           "status": "ACTIVE"
         }
@@ -1859,7 +2193,7 @@
         "aliases": [],
         "apiName": "StageTransition",
         "datasources": [],
-        "description": "An observed movement of a contributor from one funnel stage to another.",
+        "description": "An append-only record of a contributor moving from one funnel stage to another.",
         "displayName": "Stage Transition",
         "icon": {
           "color": "#2D72D2",
@@ -1867,14 +2201,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "transitionId",
+        "primaryKey": "entityId",
         "properties": {
-          "contributorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContributorId",
-            "rid": "ri.StageTransition.contributorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StageTransition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1905,6 +2239,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.StageTransition.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1917,12 +2263,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fromStageId": {
+          "fromStage": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FromStageId",
-            "rid": "ri.StageTransition.fromStageId",
+            "displayName": "FromStage",
+            "rid": "ri.StageTransition.fromStage",
             "status": {
               "type": "active"
             },
@@ -1941,48 +2287,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSuccessful",
-            "rid": "ri.StageTransition.isSuccessful",
+            "displayName": "IsVerified",
+            "rid": "ri.StageTransition.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StageTransition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StageTransition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToStage",
+            "rid": "ri.StageTransition.toStage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transitionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "OccurredAt",
-            "rid": "ri.StageTransition.occurredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "toStageId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ToStageId",
-            "rid": "ri.StageTransition.toStageId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transitionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TransitionId",
-            "rid": "ri.StageTransition.transitionId",
+            "displayName": "TransitionedAt",
+            "rid": "ri.StageTransition.transitionedAt",
             "status": {
               "type": "active"
             },
@@ -2016,57 +2374,179 @@
         },
         "rid": "ri.StageTransition",
         "status": "ACTIVE",
-        "titleProperty": "transitionId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yuiParticipationFunnelGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yuiParticipationFunnelGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yui-participation-funnel-to-repository-anchor.Contributor",
+          "objectTypeApiName": "Contributor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yuiParticipationFunnelDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yuiParticipationFunnelDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yui-participation-funnel-to-canonical-parent.Contributor",
+          "objectTypeApiName": "Contributor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYui",
-    "description": "Ontology for the Yui empowerment bot that binds contributors across the five-domain itonami participation funnel and measures whether each stage-to-stage move succeeded.",
+    "description": "Ontology for the yui empowerment bot that binds contributors across the five-domain shared participation funnel and measures stage transitions, reputation, and funnel metrics.",
     "displayName": "Yui Participation Funnel Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yui-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

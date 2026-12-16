@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StageTransition } from './StageTransition.js';
 import type { FunnelMetric } from './FunnelMetric.js';
-import type { EmpowermentLoop } from './EmpowermentLoop.js';
+import type { StageTransition } from './StageTransition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +18,39 @@ import type {
 
 export namespace FunnelStage {
   export type PropertyKeys =
+    | 'activationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastUpdated'
-    | 'loopId'
-    | 'stageId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stageName'
     | 'stageOrder'
-    | 'transitionId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly loop: $SingleLinkAccessor<EmpowermentLoop>;
     readonly metrics: FunnelMetric.ObjectSet;
-    readonly originStage: $SingleLinkAccessor<StageTransition>;
+    readonly transitions: StageTransition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivationTimestamp'
+     */
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +60,15 @@ export namespace FunnelStage {
     /**
      *   property status: active
      *
-     *   display name: 'DomainName'
-     */
-    readonly domainName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +90,27 @@ export namespace FunnelStage {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loopId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StageId'
+     *   display name: 'StageName'
      */
-    readonly stageId: $PropType['string'];
+    readonly stageName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StageOrder'
      */
     readonly stageOrder: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransitionId'
-     */
-    readonly transitionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +144,16 @@ export interface FunnelStage extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FunnelStage';
-  primaryKeyApiName: 'stageId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FunnelStage.ObjectSet;
     props: FunnelStage.Props;
     linksType: FunnelStage.Links;
     strictProps: FunnelStage.StrictProps;
-    requiredProps: 'stageId';
+    requiredProps: 'entityId';
     apiName: 'FunnelStage';
-    description: 'A single domain in the five-door participation funnel (murakumo.cloud, kotobase.net, isekai.network, kotoba.cloud, itonami.cloud).';
+    description: 'A named stage within the five-domain participation funnel, representing a milestone in the contributor journey.';
     displayName: 'Funnel Stage';
     icon: {
       type: 'blueprint';
@@ -157,20 +162,31 @@ export interface FunnelStage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      loop: $ObjectMetadata.Link<EmpowermentLoop, false>;
       metrics: $ObjectMetadata.Link<FunnelMetric, true>;
-      originStage: $ObjectMetadata.Link<StageTransition, false>;
+      transitions: $ObjectMetadata.Link<StageTransition, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stageId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivationTimestamp'
+       */
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +196,15 @@ export interface FunnelStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainName'
-       */
-      domainName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +226,27 @@ export interface FunnelStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopId'
+       *   display name: 'RepositoryAnchorId'
        */
-      loopId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StageId'
+       *   display name: 'StageName'
        */
-      stageId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      stageName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StageOrder'
        */
       stageOrder: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransitionId'
-       */
-      transitionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +262,7 @@ export interface FunnelStage extends $ObjectTypeDefinition {
     };
     rid: 'ri.FunnelStage';
     status: 'ACTIVE';
-    titleProperty: 'stageId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +272,7 @@ export const FunnelStage = {
   type: 'object',
   apiName: 'FunnelStage',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stageId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FunnelStage',

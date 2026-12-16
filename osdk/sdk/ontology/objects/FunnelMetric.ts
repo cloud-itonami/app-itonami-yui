@@ -17,15 +17,18 @@ import type {
 
 export namespace FunnelMetric {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isHealthy'
     | 'measuredAt'
-    | 'metricId'
     | 'metricName'
     | 'metricValue'
-    | 'stageId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace FunnelMetric {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +58,12 @@ export namespace FunnelMetric {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -61,15 +76,15 @@ export namespace FunnelMetric {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'IsHealthy'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetricId'
+     *   display name: 'MeasuredAt'
      */
-    readonly metricId: $PropType['string'];
+    readonly measuredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,15 @@ export namespace FunnelMetric {
     /**
      *   property status: active
      *
-     *   display name: 'StageId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stageId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface FunnelMetric extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FunnelMetric';
-  primaryKeyApiName: 'metricId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FunnelMetric.ObjectSet;
     props: FunnelMetric.Props;
     linksType: FunnelMetric.Links;
     strictProps: FunnelMetric.StrictProps;
-    requiredProps: 'metricId';
+    requiredProps: 'entityId';
     apiName: 'FunnelMetric';
-    description: 'A measured metric for a funnel stage used to assess whether stage-to-stage moves worked.';
+    description: 'A measured metric for a funnel stage, used to evaluate whether contributor movement through the funnel is working.';
     displayName: 'Funnel Metric';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface FunnelMetric extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       stage: $ObjectMetadata.Link<FunnelStage, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'metricId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +193,12 @@ export interface FunnelMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -178,15 +211,15 @@ export interface FunnelMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'IsHealthy'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetricId'
+       *   display name: 'MeasuredAt'
        */
-      metricId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +235,15 @@ export interface FunnelMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StageId'
+       *   display name: 'OntologyVerificationState'
        */
-      stageId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface FunnelMetric extends $ObjectTypeDefinition {
     };
     rid: 'ri.FunnelMetric';
     status: 'ACTIVE';
-    titleProperty: 'metricId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const FunnelMetric = {
   type: 'object',
   apiName: 'FunnelMetric',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'metricId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FunnelMetric',

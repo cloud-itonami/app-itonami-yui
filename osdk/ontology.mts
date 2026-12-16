@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,98 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yui under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objFunnelStage = defineObject({
-  apiName: "FunnelStage",
-  displayName: "Funnel Stage",
-  pluralDisplayName: "Funnel Stages",
-  description: "A single domain in the five-door participation funnel (murakumo.cloud, kotobase.net, isekai.network, kotoba.cloud, itonami.cloud).",
-  primaryKeyPropertyApiName: "stageId",
-  titlePropertyApiName: "stageId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    stageId: str(),
-    domainName: str(),
-    stageOrder: int(),
-    isActive: bool(),
-    lastUpdated: ts(),
-    transitionId: str(),
-    loopId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objContributor = defineObject({
   apiName: "Contributor",
   displayName: "Contributor",
   pluralDisplayName: "Contributors",
-  description: "A person or entity participating in the itonami fleet, tracked across funnel stages.",
-  primaryKeyPropertyApiName: "contributorId",
-  titlePropertyApiName: "contributorId",
+  description: "A person participating in the itonami fleet funnel, tracked from first door entry through reputation accumulation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    contributorId: str(),
+    entityId: str(),
     displayName: str(),
-    reputationScore: dbl(),
+    originDomain: str(),
     joinedAt: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    verified: bool(),
+    reputationScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFunnelStage = defineObject({
+  apiName: "FunnelStage",
+  displayName: "Funnel Stage",
+  pluralDisplayName: "Funnel Stages",
+  description: "A named stage within the five-domain participation funnel, representing a milestone in the contributor journey.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    stageName: str(),
+    stageOrder: int(),
+    isActive: bool(),
+    activationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +181,23 @@ export const objStageTransition = defineObject({
   apiName: "StageTransition",
   displayName: "Stage Transition",
   pluralDisplayName: "Stage Transitions",
-  description: "An observed movement of a contributor from one funnel stage to another.",
-  primaryKeyPropertyApiName: "transitionId",
-  titlePropertyApiName: "transitionId",
+  description: "An append-only record of a contributor moving from one funnel stage to another.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    transitionId: str(),
-    fromStageId: str(),
-    toStageId: str(),
-    occurredAt: ts(),
-    isSuccessful: bool(),
-    contributorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    fromStage: str(),
+    toStage: str(),
+    transitionedAt: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +207,23 @@ export const objReputationLedger = defineObject({
   apiName: "ReputationLedger",
   displayName: "Reputation Ledger",
   pluralDisplayName: "Reputation Ledgers",
-  description: "Append-only observation ledger recording reputation changes for contributors.",
-  primaryKeyPropertyApiName: "ledgerEntryId",
-  titlePropertyApiName: "ledgerEntryId",
+  description: "An append-only ledger entry recording reputation changes for a contributor.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ledgerEntryId: str(),
-    contributorId: str(),
-    scoreDelta: dbl(),
-    reasonCode: str(),
+    entityId: str(),
+    delta: dbl(),
+    reason: str(),
     recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isImmutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,20 +233,23 @@ export const objFunnelMetric = defineObject({
   apiName: "FunnelMetric",
   displayName: "Funnel Metric",
   pluralDisplayName: "Funnel Metrics",
-  description: "A measured metric for a funnel stage used to assess whether stage-to-stage moves worked.",
-  primaryKeyPropertyApiName: "metricId",
-  titlePropertyApiName: "metricId",
+  description: "A measured metric for a funnel stage, used to evaluate whether contributor movement through the funnel is working.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    metricId: str(),
-    stageId: str(),
+    entityId: str(),
     metricName: str(),
     metricValue: dbl(),
     measuredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isHealthy: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,27 +259,31 @@ export const objEmpowermentLoop = defineObject({
   apiName: "EmpowermentLoop",
   displayName: "Empowerment Loop",
   pluralDisplayName: "Empowerment Loops",
-  description: "A system-dynamics feedback loop (R loop) connecting contributor reputation back to organic reach.",
-  primaryKeyPropertyApiName: "loopId",
-  titlePropertyApiName: "loopId",
+  description: "A record of the R-loop system dynamics cycle where reputation feeds back into organic reach and further contributor engagement.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    loopId: str(),
-    loopType: str(),
-    description: str(),
-    isActive: bool(),
-    lastModeledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    loopIteration: int(),
+    reputationInput: dbl(),
+    reachOutput: dbl(),
+    startedAt: ts(),
+    isClosed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkStageTransition = defineLink({
-  apiName: "stageTransition",
+export const linkContributorTransition = defineLink({
+  apiName: "contributorTransition",
   one: {
     object: objContributor,
     metadata: {
@@ -241,34 +302,11 @@ export const linkStageTransition = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "contributorId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkTransitionOriginStage = defineLink({
-  apiName: "transitionOriginStage",
-  one: {
-    object: objStageTransition,
-    metadata: {
-      apiName: "outgoingTransitions",
-      displayName: "outgoingTransitions",
-      pluralDisplayName: "outgoingTransitions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFunnelStage,
-    metadata: {
-      apiName: "originStage",
-      displayName: "originStage",
-      pluralDisplayName: "originStage",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "transitionId",
-});
-
-export const linkReputationEntry = defineLink({
-  apiName: "reputationEntry",
+export const linkContributorReputationEntry = defineLink({
+  apiName: "contributorReputationEntry",
   one: {
     object: objContributor,
     metadata: {
@@ -287,7 +325,7 @@ export const linkReputationEntry = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "contributorId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkStageMetric = defineLink({
@@ -310,22 +348,45 @@ export const linkStageMetric = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "stageId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkLoopInvolvesStage = defineLink({
-  apiName: "loopInvolvesStage",
+export const linkStageTransitionRecord = defineLink({
+  apiName: "stageTransitionRecord",
   one: {
-    object: objEmpowermentLoop,
+    object: objFunnelStage,
     metadata: {
-      apiName: "involvedStages",
-      displayName: "involvedStages",
-      pluralDisplayName: "involvedStages",
+      apiName: "transitions",
+      displayName: "transitions",
+      pluralDisplayName: "transitions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFunnelStage,
+    object: objStageTransition,
+    metadata: {
+      apiName: "stage",
+      displayName: "stage",
+      pluralDisplayName: "stage",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReputationLoopInput = defineLink({
+  apiName: "reputationLoopInput",
+  one: {
+    object: objReputationLedger,
+    metadata: {
+      apiName: "loopEntries",
+      displayName: "loopEntries",
+      pluralDisplayName: "loopEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEmpowermentLoop,
     metadata: {
       apiName: "loop",
       displayName: "loop",
@@ -333,20 +394,85 @@ export const linkLoopInvolvesStage = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "loopId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yuiParticipationFunnelToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yuiParticipationFunnelGovernedRecords",
+      displayName: "yuiParticipationFunnelGovernedRecords",
+      pluralDisplayName: "yuiParticipationFunnelGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objContributor,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yuiParticipationFunnelToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yuiParticipationFunnelDomainItems",
+      displayName: "yuiParticipationFunnelDomainItems",
+      pluralDisplayName: "yuiParticipationFunnelDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objContributor,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionVerifyContributor = defineCreateObjectAction({
+  objectType: objContributor,
+  apiName: "verify-contributor",
+  displayName: "Verify Contributor",
+  description: "Marks a contributor as identity-verified after passing the verification gate, enabling them to progress through funnel stages.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    displayName: reqStr(),
+    originDomain: reqStr(),
+    joinedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionRecordStageTransition = defineCreateObjectAction({
   objectType: objStageTransition,
   apiName: "record-stage-transition",
   displayName: "Record Stage Transition",
-  description: "Log an observed movement of a contributor between funnel stages.",
+  description: "Appends a new stage transition record documenting a contributor's movement between funnel stages.",
   status: "active",
   parameterConfiguration: {
-    transitionId: reqStr(),
-    fromStageId: reqStr(),
-    toStageId: reqStr(),
-    occurredAt: reqTs(),
+    entityId: reqStr(),
+    fromStage: reqStr(),
+    toStage: reqStr(),
+    transitionedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,13 +485,13 @@ export const actionAppendReputationEntry = defineCreateObjectAction({
   objectType: objReputationLedger,
   apiName: "append-reputation-entry",
   displayName: "Append Reputation Entry",
-  description: "Append a new reputation change entry to the contributor's ledger.",
+  description: "Adds an immutable append-only entry to the contributor's reputation ledger with a delta and reason.",
   status: "active",
   parameterConfiguration: {
-    ledgerEntryId: reqStr(),
-    contributorId: reqStr(),
-    scoreDelta: reqDbl(),
-    reasonCode: reqStr(),
+    entityId: reqStr(),
+    delta: reqDbl(),
+    reason: reqStr(),
+    recordedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,32 +504,13 @@ export const actionUpdateFunnelMetric = defineCreateObjectAction({
   objectType: objFunnelMetric,
   apiName: "update-funnel-metric",
   displayName: "Update Funnel Metric",
-  description: "Record a new measurement value for a funnel stage metric.",
+  description: "Records or updates a funnel metric measurement for a given stage, capturing conversion or drop-off data.",
   status: "active",
   parameterConfiguration: {
-    metricId: reqStr(),
-    stageId: reqStr(),
+    entityId: reqStr(),
     metricName: reqStr(),
     metricValue: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyContributor = defineCreateObjectAction({
-  objectType: objContributor,
-  apiName: "verify-contributor",
-  displayName: "Verify Contributor",
-  description: "Mark a contributor as identity-verified.",
-  status: "active",
-  parameterConfiguration: {
-    contributorId: reqStr(),
-    displayName: reqStr(),
-    reputationScore: reqDbl(),
-    joinedAt: reqTs(),
+    measuredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,13 +523,13 @@ export const actionActivateEmpowermentLoop = defineCreateObjectAction({
   objectType: objEmpowermentLoop,
   apiName: "activate-empowerment-loop",
   displayName: "Activate Empowerment Loop",
-  description: "Enable a system-dynamics feedback loop in the active model.",
+  description: "Initiates a new R-loop iteration, binding reputation input to organic reach output for the feedback cycle.",
   status: "active",
   parameterConfiguration: {
-    loopId: reqStr(),
-    loopType: reqStr(),
-    description: reqStr(),
-    isActive: reqBool(),
+    entityId: reqStr(),
+    loopIteration: reqInt(),
+    reputationInput: reqDbl(),
+    reachOutput: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateFunnelMetric {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace updateFunnelMetric {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,17 +47,17 @@ export namespace updateFunnelMetric {
       nullable: false;
       type: 'string';
     };
+    isHealthy: {
+      displayName: 'IsHealthy';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     measuredAt: {
       displayName: 'MeasuredAt';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    metricId: {
-      displayName: 'MetricId';
-      multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     metricName: {
       displayName: 'MetricName';
@@ -59,10 +71,16 @@ export namespace updateFunnelMetric {
       nullable: false;
       type: 'double';
     };
-    stageId: {
-      displayName: 'StageId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace updateFunnelMetric {
   };
 
   /**
-   * Record a new measurement value for a funnel stage metric.
+   * Records or updates a funnel metric measurement for a given stage, capturing conversion or drop-off data.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly measuredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly metricId: ActionParam.PrimitiveType<'string'>;
+    readonly measuredAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly metricName: ActionParam.PrimitiveType<'string'>;
 
     readonly metricValue: ActionParam.PrimitiveType<'double'>;
 
-    readonly stageId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace updateFunnelMetric {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new measurement value for a funnel stage metric.
+     * Records or updates a funnel metric measurement for a given stage, capturing conversion or drop-off data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateFunnelMetric.Params,
@@ -124,28 +148,31 @@ export namespace updateFunnelMetric {
 }
 
 /**
- * Record a new measurement value for a funnel stage metric.
+ * Records or updates a funnel metric measurement for a given stage, capturing conversion or drop-off data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [measuredAt]
- * @param {ActionParam.PrimitiveType<"string">} metricId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
+ * @param {ActionParam.PrimitiveType<"timestamp">} measuredAt
  * @param {ActionParam.PrimitiveType<"string">} metricName
  * @param {ActionParam.PrimitiveType<"double">} metricValue
- * @param {ActionParam.PrimitiveType<"string">} stageId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateFunnelMetric extends ActionDefinition<updateFunnelMetric.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateFunnelMetric';
-    description: 'Record a new measurement value for a funnel stage metric.';
+    description: 'Records or updates a funnel metric measurement for a given stage, capturing conversion or drop-off data.';
     displayName: 'Update Funnel Metric';
     modifiedEntities: {
       FunnelMetric: {

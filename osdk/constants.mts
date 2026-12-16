@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.yuiparticipationfunnel" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiYui" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Yui Participation Funnel Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Yui empowerment bot that binds contributors across the five-domain itonami participation funnel and measures whether each stage-to-stage move succeeded." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the yui empowerment bot that binds contributors across the five-domain shared participation funnel and measures stage transitions, reputation, and funnel metrics." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "yuiParticipationFunnelToRepositoryAnchor",
+    "fromObject": "Contributor",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "yuiParticipationFunnelToCanonicalParent",
+    "fromObject": "Contributor",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/yui-participation-funnel-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,33 +39,33 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FunnelStage": "stageId",
-  "Contributor": "contributorId",
-  "StageTransition": "transitionId",
-  "ReputationLedger": "ledgerEntryId",
-  "FunnelMetric": "metricId",
-  "EmpowermentLoop": "loopId"
+  "Contributor": "entityId",
+  "FunnelStage": "entityId",
+  "StageTransition": "entityId",
+  "ReputationLedger": "entityId",
+  "FunnelMetric": "entityId",
+  "EmpowermentLoop": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "verify-contributor": {
+    "objectType": "Contributor",
+    "primaryKey": "entityId"
+  },
   "record-stage-transition": {
     "objectType": "StageTransition",
-    "primaryKey": "transitionId"
+    "primaryKey": "entityId"
   },
   "append-reputation-entry": {
     "objectType": "ReputationLedger",
-    "primaryKey": "ledgerEntryId"
+    "primaryKey": "entityId"
   },
   "update-funnel-metric": {
     "objectType": "FunnelMetric",
-    "primaryKey": "metricId"
-  },
-  "verify-contributor": {
-    "objectType": "Contributor",
-    "primaryKey": "contributorId"
+    "primaryKey": "entityId"
   },
   "activate-empowerment-loop": {
     "objectType": "EmpowermentLoop",
-    "primaryKey": "loopId"
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
