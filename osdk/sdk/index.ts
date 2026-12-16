@@ -15,6 +15,8 @@ export {
   EmpowermentLoop,
   FunnelMetric,
   FunnelStage,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ReputationLedger,
   StageTransition,
 } from './ontology/objects.js';

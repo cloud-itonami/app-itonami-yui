@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace appendReputationEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contributorId: {
-      displayName: 'ContributorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,11 +23,23 @@ export namespace appendReputationEntry {
       nullable: false;
       type: 'timestamp';
     };
+    delta: {
+      displayName: 'Delta';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,14 +53,20 @@ export namespace appendReputationEntry {
       nullable: false;
       type: 'string';
     };
-    ledgerEntryId: {
-      displayName: 'LedgerEntryId';
+    isImmutable: {
+      displayName: 'IsImmutable';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    reasonCode: {
-      displayName: 'ReasonCode';
+    reason: {
+      displayName: 'Reason';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -56,14 +74,14 @@ export namespace appendReputationEntry {
     recordedAt: {
       displayName: 'RecordedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    scoreDelta: {
-      displayName: 'ScoreDelta';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace appendReputationEntry {
   };
 
   /**
-   * Append a new reputation change entry to the contributor's ledger.
+   * Adds an immutable append-only entry to the contributor's reputation ledger with a delta and reason.
    */
   export interface Params {
-    readonly contributorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly delta: ActionParam.PrimitiveType<'double'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ledgerEntryId: ActionParam.PrimitiveType<'string'>;
+    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reasonCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reason: ActionParam.PrimitiveType<'string'>;
 
-    readonly scoreDelta: ActionParam.PrimitiveType<'double'>;
+    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace appendReputationEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append a new reputation change entry to the contributor's ledger.
+     * Adds an immutable append-only entry to the contributor's reputation ledger with a delta and reason.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: appendReputationEntry.Params,
@@ -124,28 +148,31 @@ export namespace appendReputationEntry {
 }
 
 /**
- * Append a new reputation change entry to the contributor's ledger.
+ * Adds an immutable append-only entry to the contributor's reputation ledger with a delta and reason.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contributorId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} delta
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} ledgerEntryId
- * @param {ActionParam.PrimitiveType<"string">} reasonCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
- * @param {ActionParam.PrimitiveType<"double">} scoreDelta
+ * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reason
+ * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface appendReputationEntry extends ActionDefinition<appendReputationEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'appendReputationEntry';
-    description: "Append a new reputation change entry to the contributor's ledger.";
+    description: "Adds an immutable append-only entry to the contributor's reputation ledger with a delta and reason.";
     displayName: 'Append Reputation Entry';
     modifiedEntities: {
       ReputationLedger: {

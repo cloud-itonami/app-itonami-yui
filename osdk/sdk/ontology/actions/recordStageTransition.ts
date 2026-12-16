@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordStageTransition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contributorId: {
-      displayName: 'ContributorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,14 +29,20 @@ export namespace recordStageTransition {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    fromStageId: {
-      displayName: 'FromStageId';
+    fromStage: {
+      displayName: 'FromStage';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,29 +53,35 @@ export namespace recordStageTransition {
       nullable: false;
       type: 'string';
     };
-    isSuccessful: {
-      displayName: 'IsSuccessful';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    occurredAt: {
-      displayName: 'OccurredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    toStage: {
+      displayName: 'ToStage';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    transitionedAt: {
+      displayName: 'TransitionedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    toStageId: {
-      displayName: 'ToStageId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    transitionId: {
-      displayName: 'TransitionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace recordStageTransition {
   };
 
   /**
-   * Log an observed movement of a contributor between funnel stages.
+   * Appends a new stage transition record documenting a contributor's movement between funnel stages.
    */
   export interface Params {
-    readonly contributorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fromStageId: ActionParam.PrimitiveType<'string'>;
+    readonly fromStage: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuccessful?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly toStageId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transitionId: ActionParam.PrimitiveType<'string'>;
+    readonly toStage: ActionParam.PrimitiveType<'string'>;
+
+    readonly transitionedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace recordStageTransition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log an observed movement of a contributor between funnel stages.
+     * Appends a new stage transition record documenting a contributor's movement between funnel stages.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordStageTransition.Params,
@@ -132,29 +148,31 @@ export namespace recordStageTransition {
 }
 
 /**
- * Log an observed movement of a contributor between funnel stages.
+ * Appends a new stage transition record documenting a contributor's movement between funnel stages.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [contributorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fromStageId
+ * @param {ActionParam.PrimitiveType<"string">} fromStage
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuccessful]
- * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"string">} toStageId
- * @param {ActionParam.PrimitiveType<"string">} transitionId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} toStage
+ * @param {ActionParam.PrimitiveType<"timestamp">} transitionedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordStageTransition extends ActionDefinition<recordStageTransition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordStageTransition';
-    description: 'Log an observed movement of a contributor between funnel stages.';
+    description: "Appends a new stage transition record documenting a contributor's movement between funnel stages.";
     displayName: 'Record Stage Transition';
     modifiedEntities: {
       StageTransition: {

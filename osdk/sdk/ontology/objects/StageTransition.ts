@@ -18,31 +18,33 @@ import type {
 
 export namespace StageTransition {
   export type PropertyKeys =
-    | 'contributorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fromStageId'
+    | 'fromStage'
     | 'governanceStatus'
-    | 'isSuccessful'
-    | 'occurredAt'
-    | 'toStageId'
-    | 'transitionId'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'toStage'
+    | 'transitionedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly contributor: $SingleLinkAccessor<Contributor>;
-    readonly outgoingTransitions: FunnelStage.ObjectSet;
+    readonly stage: $SingleLinkAccessor<FunnelStage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContributorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contributorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +60,21 @@ export namespace StageTransition {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FromStageId'
+     *   display name: 'FromStage'
      */
-    readonly fromStageId: $PropType['string'] | undefined;
+    readonly fromStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +84,33 @@ export namespace StageTransition {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'IsVerified'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToStageId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly toStageId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransitionId'
+     *   display name: 'ToStage'
      */
-    readonly transitionId: $PropType['string'];
+    readonly toStage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransitionedAt'
+     */
+    readonly transitionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +144,16 @@ export interface StageTransition extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StageTransition';
-  primaryKeyApiName: 'transitionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StageTransition.ObjectSet;
     props: StageTransition.Props;
     linksType: StageTransition.Links;
     strictProps: StageTransition.StrictProps;
-    requiredProps: 'transitionId';
+    requiredProps: 'entityId';
     apiName: 'StageTransition';
-    description: 'An observed movement of a contributor from one funnel stage to another.';
+    description: 'An append-only record of a contributor moving from one funnel stage to another.';
     displayName: 'Stage Transition';
     icon: {
       type: 'blueprint';
@@ -148,25 +162,25 @@ export interface StageTransition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       contributor: $ObjectMetadata.Link<Contributor, false>;
-      outgoingTransitions: $ObjectMetadata.Link<FunnelStage, true>;
+      stage: $ObjectMetadata.Link<FunnelStage, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'transitionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContributorId'
+       *   display name: 'CanonicalTargetId'
        */
-      contributorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +196,21 @@ export interface StageTransition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FromStageId'
+       *   display name: 'FromStage'
        */
-      fromStageId: $PropertyDef<'string', 'nullable', 'single'>;
+      fromStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +220,33 @@ export interface StageTransition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'IsVerified'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToStageId'
+       *   display name: 'RepositoryAnchorId'
        */
-      toStageId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransitionId'
+       *   display name: 'ToStage'
        */
-      transitionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      toStage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransitionedAt'
+       */
+      transitionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +262,7 @@ export interface StageTransition extends $ObjectTypeDefinition {
     };
     rid: 'ri.StageTransition';
     status: 'ACTIVE';
-    titleProperty: 'transitionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const StageTransition = {
   type: 'object',
   apiName: 'StageTransition',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'transitionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StageTransition',

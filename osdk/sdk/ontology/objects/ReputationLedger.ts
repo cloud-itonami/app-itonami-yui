@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Contributor } from './Contributor.js';
+import type { EmpowermentLoop } from './EmpowermentLoop.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,33 @@ import type {
 
 export namespace ReputationLedger {
   export type PropertyKeys =
-    | 'contributorId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'delta'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerEntryId'
-    | 'reasonCode'
+    | 'isImmutable'
+    | 'ontologyVerificationState'
+    | 'reason'
     | 'recordedAt'
-    | 'scoreDelta'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly contributor: $SingleLinkAccessor<Contributor>;
+    readonly loopEntries: EmpowermentLoop.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContributorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contributorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +54,21 @@ export namespace ReputationLedger {
     /**
      *   property status: active
      *
+     *   display name: 'Delta'
+     */
+    readonly delta: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,15 +84,21 @@ export namespace ReputationLedger {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'IsImmutable'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly isImmutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReasonCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reasonCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Reason'
+     */
+    readonly reason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +108,9 @@ export namespace ReputationLedger {
     /**
      *   property status: active
      *
-     *   display name: 'ScoreDelta'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scoreDelta: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +144,16 @@ export interface ReputationLedger extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ReputationLedger';
-  primaryKeyApiName: 'ledgerEntryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ReputationLedger.ObjectSet;
     props: ReputationLedger.Props;
     linksType: ReputationLedger.Links;
     strictProps: ReputationLedger.StrictProps;
-    requiredProps: 'ledgerEntryId';
+    requiredProps: 'entityId';
     apiName: 'ReputationLedger';
-    description: 'Append-only observation ledger recording reputation changes for contributors.';
+    description: 'An append-only ledger entry recording reputation changes for a contributor.';
     displayName: 'Reputation Ledger';
     icon: {
       type: 'blueprint';
@@ -139,24 +162,25 @@ export interface ReputationLedger extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       contributor: $ObjectMetadata.Link<Contributor, false>;
+      loopEntries: $ObjectMetadata.Link<EmpowermentLoop, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContributorId'
+       *   display name: 'CanonicalTargetId'
        */
-      contributorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +190,21 @@ export interface ReputationLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Delta'
+       */
+      delta: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +220,21 @@ export interface ReputationLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'IsImmutable'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReasonCode'
+       *   display name: 'OntologyVerificationState'
        */
-      reasonCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Reason'
+       */
+      reason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +244,9 @@ export interface ReputationLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScoreDelta'
+       *   display name: 'RepositoryAnchorId'
        */
-      scoreDelta: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +262,7 @@ export interface ReputationLedger extends $ObjectTypeDefinition {
     };
     rid: 'ri.ReputationLedger';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +272,7 @@ export const ReputationLedger = {
   type: 'object',
   apiName: 'ReputationLedger',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ReputationLedger',
